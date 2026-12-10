@@ -4,7 +4,12 @@ import DitherPic from './DitherPic.jsx'
 import { Arrow } from './Ornament.jsx'
 import { notes, notesWords } from '../content.js'
 
-const W = 2200, H = 1400, STEP = 22 // plane size and ruler unit (px per unit)
+// Phones in portrait get a tall plane with the words stacked top to bottom (positions from each item's p)
+// shortcut: picked once on load, so rotating a phone keeps the first layout until a reload
+const tall = innerWidth < 760 && innerHeight > innerWidth
+const place = (list) => (tall ? list.map((o) => ({ ...o, x: o.p[0], y: o.p[1] })) : list)
+const NOTES = place(notes), WORDS = place(notesWords)
+const W = tall ? 1000 : 2200, H = tall ? 2860 : 1400, STEP = 22 // plane size and ruler unit (px per unit)
 const CARD = 260, CARD_H = 330
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -38,9 +43,14 @@ export default function Notes() {
   useLayoutEffect(() => {
     const vw = () => win.current.clientWidth, vh = () => win.current.clientHeight
     // camera keyframes in plane px: centre point and scale
-    const whole = () => ({ cx: W / 2, cy: H / 2, s: Math.min(vw() / (W + 160), vh() / (H + 200)) })
+    const whole = () => {
+      if (!tall) return { cx: W / 2, cy: H / 2, s: Math.min(vw() / (W + 160), vh() / (H + 200)) }
+      // tall plane: fit it between the HUD labels (top) and the log + dial (bottom)
+      const top = 96, bot = 136, s = Math.min(vw() / (W + 60), (vh() - top - bot) / H)
+      return { cx: W / 2, cy: H / 2 + (bot - top) / 2 / s, s }
+    }
     const at = (n) => ({ cx: n.x + CARD / 2, cy: n.y + CARD_H / 2, s: Math.min(1.7, Math.max(0.55, Math.min((vh() * 0.55) / CARD_H, (vw() * 0.8) / CARD))) })
-    const keys = () => [whole(), ...notes.map(at), whole()]
+    const keys = () => [whole(), ...NOTES.map(at), whole()]
     let last = -2
     const apply = (cam) => {
       const x = vw() / 2 - cam.cx * cam.s, y = vh() / 2 - cam.cy * cam.s
@@ -56,10 +66,10 @@ export default function Notes() {
       const dip = Math.sin(e * Math.PI) * 0.22
       apply({ cx: a.cx + (b.cx - a.cx) * e, cy: a.cy + (b.cy - a.cy) * e, s: (a.s + (b.s - a.s) * e) * (1 - dip) })
       const near = Math.round(f) - 1
-      const n = near >= 0 && near < notes.length ? near : -1
+      const n = near >= 0 && near < NOTES.length ? near : -1
       if (n !== last) { last = n; setActive(n) }
     }
-    const stops = notes.length + 1
+    const stops = NOTES.length + 1
     showRef.current = show
     if (calm) { show(0); return }
     const ctx = gsap.context(() => {
@@ -80,12 +90,12 @@ export default function Notes() {
   const goTo = (i) => {
     const st = trig.current
     if (!st) { showRef.current?.(i + 1); return } // reduced motion: jump the camera, no scroll
-    const stops = notes.length + 1
+    const stops = NOTES.length + 1
     const f = i < 0 ? 0 : i + 1 + 0.15
     scroller.to(st.start + (f / stops) * (st.end - st.start))
   }
 
-  const route = notes.map((n, i) => `${i ? 'L' : 'M'}${n.x + CARD / 2} ${n.y + 70}`).join(' ')
+  const route = NOTES.map((n, i) => `${i ? 'L' : 'M'}${n.x + CARD / 2} ${n.y + 70}`).join(' ')
   const elbows = frames.slice(1).map((b, i) => {
     const a = frames[i]
     const x1 = a.x + a.w * 0.5, y1 = a.y + a.h, x2 = b.x + b.w * 0.5, y2 = b.y
@@ -109,7 +119,7 @@ export default function Notes() {
           {frames.map((f, i) => <path key={i} d={frame(f.x, f.y, f.w, f.h)} className="word-frame" />)}
           {elbows.map((d, i) => <path key={i} d={d} className="word-link" />)}
           <path d={route} className="route" />
-          {notes.map((n, i) => (
+          {NOTES.map((n, i) => (
             <g key={n.title}>
               <rect x={n.x - 5} y={n.y - 5} width="10" height="10" className="route-node" />
               <rect x={n.x + CARD - 5} y={n.y + CARD_H - 5} width="10" height="10" className="route-node" />
@@ -117,19 +127,19 @@ export default function Notes() {
             </g>
           ))}
         </svg>
-        {notesWords.map((w, i) => (
+        {WORDS.map((w, i) => (
           <div key={w.text} className="plane-word" style={{ left: w.x, top: w.y }}>
             <span className="mono">{pad(i + 1)} · baseline {Math.round(w.y / STEP)} · cap 6</span>
             <b>{w.text}</b>
           </div>
         ))}
-        {notes.map((n, i) => (
+        {NOTES.map((n, i) => (
           <article key={n.title} className={'note' + (i === active ? ' on' : '')} style={{ left: n.x, top: n.y, width: CARD }}>
             <DitherPic glyph={n.glyph} seed={i + 21} w={120} h={74} />
             <div className="note-meta mono"><span>{pad(i + 1)} · {n.tag}</span><span>{n.date}</span></div>
             <h3>{n.title}</h3>
             <p>{n.body}</p>
-            <span className="mono note-read">note {pad(i + 1)} of {pad(notes.length)} <Arrow dir="right" /></span>
+            <span className="mono note-read">note {pad(i + 1)} of {pad(NOTES.length)} <Arrow dir="right" /></span>
           </article>
         ))}
       </div>
@@ -141,7 +151,7 @@ export default function Notes() {
         <span className="mono" ref={readout} />
         <p className="log mono">log <em>{cur ? cur.title : 'Where are you going?'}</em></p>
         <div className="note-dial" role="group" aria-label="Jump to a note">
-          {notes.map((n, i) => (
+          {NOTES.map((n, i) => (
             <button key={n.title} type="button" aria-pressed={i === active} onClick={() => goTo(i)} title={n.title}>{pad(i + 1)}</button>
           ))}
         </div>

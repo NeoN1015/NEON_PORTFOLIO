@@ -1,4 +1,4 @@
-import { stage } from '../motion.jsx'
+import { stage, lite } from '../motion.jsx'
 import * as THREE from 'three'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -108,7 +108,7 @@ function dotTexture() {
 // Creates the red energy scene on a canvas. getState() returns the current target keyframe.
 export function createEnergy(canvas, getState, { still = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6))
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1 : 1.6))
   renderer.toneMapping = THREE.ACESFilmicToneMapping // rolls off highlights so the core never blows out
   renderer.toneMappingExposure = 0.85
   const scene = new THREE.Scene()
@@ -118,7 +118,7 @@ export function createEnergy(canvas, getState, { still = false } = {}) {
 
   const uniforms = { uTime: { value: 0 }, uAmp: { value: 0.1 }, uFreq: { value: 1.2 }, uGlow: { value: 1 } }
   const orb = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.4, 48),
+    new THREE.IcosahedronGeometry(1.4, lite ? 24 : 48),
     new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms }),
   )
   const group = new THREE.Group()
@@ -132,7 +132,7 @@ export function createEnergy(canvas, getState, { still = false } = {}) {
   group.add(shell)
 
   // Sparks: a drifting cloud around the orb
-  const N = 1400
+  const N = lite ? 600 : 1400
   const pos = new Float32Array(N * 3)
   for (let i = 0; i < N; i++) {
     const r = 2.1 + Math.random() ** 2 * 4.5

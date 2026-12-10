@@ -1,3 +1,4 @@
+import { lite } from '../motion.jsx'
 // Ornaments: the pixel duck icon, and halftone Filipino motifs (banig weave, baybayin) crossed with circuit traces.
 // Shapes are filled with dot patterns so they read like print, in both themes.
 
@@ -50,7 +51,7 @@ export function NucleusMark({ className = '' }) {
         </radialGradient>
         <filter id="nuc-wob" x="-35%" y="-35%" width="170%" height="170%">
           <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="4" result="n">
-            <animate attributeName="baseFrequency" values=".02;.03;.02" dur="10s" repeatCount="indefinite" />
+            {!lite && <animate attributeName="baseFrequency" values=".02;.03;.02" dur="10s" repeatCount="indefinite" />}
           </feTurbulence>
           <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" />
         </filter>

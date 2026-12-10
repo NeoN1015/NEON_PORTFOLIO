@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { calm } from '../motion.jsx'
+import { still as calm } from '../motion.jsx'
 
 // The pixel pond: a full-screen low-res canvas (one art pixel = P screen pixels) that replaces the orb
 // after the motto. An original red pixel duck, facing left, swims across it as you scroll from About

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger, calm, scroller, stage } from './motion.jsx'
+import { gsap, ScrollTrigger, still, scroller, stage } from './motion.jsx'
 import { createEnergy, KEYS } from './three/energy.js'
 import { HalftoneDefs } from './components/Ornament.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -25,7 +25,7 @@ export default function App() {
     // Smooth scrolling, driven by GSAP's clock so ScrollTrigger stays in sync
     let lenis
     const tick = (t) => lenis.raf(t * 1000)
-    if (!calm) {
+    if (!still) {
       lenis = new Lenis({ lerp: 0.09 })
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
@@ -69,7 +69,7 @@ export default function App() {
       } else if (canvas.current) canvas.current.style.opacity = ''
       return state
     }
-    const stop = createEnergy(canvas.current, getState, { still: calm })
+    const stop = createEnergy(canvas.current, getState, { still })
     // After the motto the orb gives way to the pixel pond; it comes back for the contact finale.
     // Read from live positions every frame, so late font loads or pins can't leave it stale.
     const about = document.getElementById('about'), notes = document.getElementById('notes')

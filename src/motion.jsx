@@ -3,7 +3,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 export { gsap, ScrollTrigger }
-export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+// The OS "reduce motion" switch (Android battery saver flips it on) only stills ambient motion: the orb's drift,
+// the pond duck and smooth scrolling. Scroll-driven scenes follow the reader's own scroll, so they always run.
+export const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+export const calm = false
+// Phones and tablets: cheaper rendering (fewer pixels and particles, no animated SVG filters or backdrop blur)
+export const lite = matchMedia('(pointer: coarse)').matches || innerWidth < 760
 
 // Split text into spans for per-letter or per-word animation, keeping it readable to screen readers
 export const Chars = ({ text }) => (

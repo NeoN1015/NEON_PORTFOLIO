@@ -137,20 +137,21 @@ export const taste = [
 ]
 
 // The notes map. x/y are positions on the plane in px; joined by a line in this order.
+// p: [x, y] on the tall plane phones get (1000 × 2860), where the words stack top to bottom.
 export const notes = [
-  { x: 80, y: 70, glyph: 'wave', date: '2025 – now', tag: 'Thesis', title: 'Reading the body', body: 'PsycheScan: can heart rate and skin signals warn about stress before you notice it?' },
-  { x: 1880, y: 110, glyph: 'net', date: 'Jun 2026', tag: 'Internship', title: '300 hours in Los Baños', body: 'Architecture, Docker and SENAITE LIMS for a livestock-health platform.' },
-  { x: 760, y: 420, glyph: 'drop', date: '2026', tag: 'Build', title: 'Hands off', body: 'One IR sensor, one pump, zero touches.' },
-  { x: 1040, y: 1070, glyph: 'till', date: '2026', tag: 'Build', title: 'A till for the stall', body: 'SmartPOS for stores, then Stall Blotter for the street-food stall in my pocket.' },
-  { x: 1880, y: 560, glyph: 'chip', date: 'Sep 2026', tag: 'Bootcamp', title: 'A very small chip', body: 'IEEE Open Silicon TinyTapeout PH bootcamp. A side trip into silicon.' },
-  { x: 382, y: 716, glyph: 'pin', date: '2025', tag: 'Build', title: 'Falls, found', body: 'ProtectTag: an ESP32 that notices a fall and says where.' },
-  { x: 1560, y: 1030, glyph: 'sprout', date: '2025', tag: 'Build', title: 'No microcontroller allowed', body: 'Smart Irrigation, done with analog sensors and logic ICs only.' },
-  { x: 1910, y: 1010, glyph: 'page', date: '2022 – 2024', tag: 'Origin', title: 'Where it started', body: 'TVL-ICT in Quezon, then my first real sites for two schools.' },
+  { x: 80, y: 70, p: [20, 60], glyph: 'wave', date: '2025 – now', tag: 'Thesis', title: 'Reading the body', body: 'PsycheScan: can heart rate and skin signals warn about stress before you notice it?' },
+  { x: 1880, y: 110, p: [560, 410], glyph: 'net', date: 'Jun 2026', tag: 'Internship', title: '300 hours in Los Baños', body: 'Architecture, Docker and SENAITE LIMS for a livestock-health platform.' },
+  { x: 760, y: 420, p: [500, 800], glyph: 'drop', date: '2026', tag: 'Build', title: 'Hands off', body: 'One IR sensor, one pump, zero touches.' },
+  { x: 1040, y: 1070, p: [40, 1110], glyph: 'till', date: '2026', tag: 'Build', title: 'A till for the stall', body: 'SmartPOS for stores, then Stall Blotter for the street-food stall in my pocket.' },
+  { x: 1880, y: 560, p: [240, 1480], glyph: 'chip', date: 'Sep 2026', tag: 'Bootcamp', title: 'A very small chip', body: 'IEEE Open Silicon TinyTapeout PH bootcamp. A side trip into silicon.' },
+  { x: 382, y: 716, p: [640, 1760], glyph: 'pin', date: '2025', tag: 'Build', title: 'Falls, found', body: 'ProtectTag: an ESP32 that notices a fall and says where.' },
+  { x: 1560, y: 1030, p: [40, 2480], glyph: 'sprout', date: '2025', tag: 'Build', title: 'No microcontroller allowed', body: 'Smart Irrigation, done with analog sensors and logic ICs only.' },
+  { x: 1910, y: 1010, p: [600, 2480], glyph: 'page', date: '2022 – 2024', tag: 'Origin', title: 'Where it started', body: 'TVL-ICT in Quezon, then my first real sites for two schools.' },
 ]
 
 export const notesWords = [
-  { text: 'WHERE', x: 1080, y: 70 },
-  { text: 'ARE', x: 200, y: 450 },
-  { text: 'YOU', x: 1320, y: 640 },
-  { text: 'GOING?', x: 330, y: 1030 },
+  { text: 'WHERE', x: 1080, y: 70, p: [330, 80] },
+  { text: 'ARE', x: 200, y: 450, p: [60, 760] },
+  { text: 'YOU', x: 1320, y: 640, p: [600, 1440] },
+  { text: 'GOING?', x: 330, y: 1030, p: [240, 2140] },
 ]

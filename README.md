@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://neon1015.github.io/neon-portfolio/">
+  <a href="https://neon1015.github.io/NEON_PORTFOLIO/">
     <img src="https://img.shields.io/badge/enter_the_lens-neon1015.github.io-e1252f?style=for-the-badge&labelColor=0b0707" alt="Visit the site">
   </a>
 </p>
