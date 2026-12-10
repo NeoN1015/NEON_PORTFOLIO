@@ -422,7 +422,7 @@ a, button, [role=radio], label { cursor: var(--cursor-hot); }
 
 /* ================= device fixes ================= */
 /* phones: backdrop blur over a live WebGL canvas is the costliest thing on the page; solid panels instead */
-@media (pointer: coarse), (max-width: 759px) {
+@media (pointer: coarse) {
   .modes, .tile.grey, .finder, .plate, .c-cell { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .modes { background: var(--bg); }
 }

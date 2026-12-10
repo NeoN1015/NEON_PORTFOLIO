@@ -49,10 +49,6 @@ export default function FocusIntro() {
         txt.textContent = out
       }
       const sec = () => root.current.getBoundingClientRect()
-      // Positions are read from the screen with the element's own transform taken back out,
-      // so they stay right if the trigger refreshes halfway through the animation.
-      const roleX = () => anchor.getBoundingClientRect().left - (role.getBoundingClientRect().left - gsap.getProperty(role, 'x'))
-      const roleY = () => anchor.getBoundingClientRect().top - (role.getBoundingClientRect().top - gsap.getProperty(role, 'y'))
       const nuc = q('.nuc'), move = gsap.parseEase('power3.inOut'), grow = gsap.parseEase('sine.in')
       const clamp = (v) => Math.min(1, Math.max(0, v))
       const vw = () => root.current.clientWidth, vh = () => root.current.clientHeight
@@ -73,6 +69,12 @@ export default function FocusIntro() {
         // ink to red through CSS variables, so the colour follows the theme (a tween would freeze one theme's ink)
         role.style.color = `color-mix(in srgb, var(--red) ${Math.round(clamp((t - 1.4) / 0.9) * 100)}%, var(--ink))`
         decode(clamp((t - 1.7) / 0.8)) // from time, not a tween event, so a jump or reload can't leave it stale
+        // The headline flies to the top-left anchor. Measured live every frame: as ENGINEER decodes into the longer
+        // headline it can wrap onto its own line (phones ~390px+), so a start point measured once goes stale.
+        const k = move(clamp((t - 1.4) / 0.9))
+        gsap.set(role, { x: 0, y: 0, scale: 1 })
+        const r = role.getBoundingClientRect(), an = anchor.getBoundingClientRect()
+        gsap.set(role, { x: (an.left - r.left) * k, y: (an.top - r.top) * k, scale: 1 + (anchor.offsetWidth / ghost.offsetWidth - 1) * k })
         const op = 1 - clamp((e - 0.12) / 0.3)
         nuc.style.opacity = String(op)
         nuc.style.setProperty('--g', g.toFixed(3))
@@ -94,7 +96,6 @@ export default function FocusIntro() {
         .to('.intro .fade', { opacity: 0, y: -26, duration: 0.45, stagger: 0.05, ease: 'power2.in' }, 'reveal')
         .to('.plus', { opacity: 0, duration: 0.3 }, 'reveal')
         // the i-dot: to the centre, then swell to the nucleus' size
-        .to(role, { x: roleX, y: roleY, scale: () => anchor.offsetWidth / ghost.offsetWidth, duration: 0.9, ease: 'power3.inOut' }, 'reveal+=0.2')
         .to('.intro .tl, .intro .tr', { opacity: 0, duration: 0.3 }, 'reveal+=0.9')
         .fromTo('.op-head', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.5 }, 'reveal+=1.1')
         .fromTo('.op-serif .ch', { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.025, duration: 0.5, ease: 'power3.out' }, 'reveal+=1.25')

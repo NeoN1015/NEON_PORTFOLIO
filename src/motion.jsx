@@ -7,8 +7,9 @@ export { gsap, ScrollTrigger }
 // the pond duck and smooth scrolling. Scroll-driven scenes follow the reader's own scroll, so they always run.
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const calm = false
-// Phones and tablets: cheaper rendering (fewer pixels and particles, no animated SVG filters or backdrop blur)
-export const lite = matchMedia('(pointer: coarse)').matches || innerWidth < 760
+// Touch devices only (phones, tablets): cheaper rendering and the tall notes plane.
+// A narrow desktop window keeps the full desktop design.
+export const lite = matchMedia('(pointer: coarse)').matches
 
 // Split text into spans for per-letter or per-word animation, keeping it readable to screen readers
 export const Chars = ({ text }) => (

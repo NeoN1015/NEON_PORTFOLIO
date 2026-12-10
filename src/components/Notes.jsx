@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { gsap, ScrollTrigger, calm, scroller } from '../motion.jsx'
+import { gsap, ScrollTrigger, calm, scroller, lite } from '../motion.jsx'
 import DitherPic from './DitherPic.jsx'
 import { Arrow } from './Ornament.jsx'
 import { notes, notesWords } from '../content.js'
 
-// Phones in portrait get a tall plane with the words stacked top to bottom (positions from each item's p)
+// Phones held upright get a tall plane with the words stacked top to bottom (positions from each item's p).
+// Desktop keeps the wide plane at any window size.
 // shortcut: picked once on load, so rotating a phone keeps the first layout until a reload
-const tall = innerWidth < 760 && innerHeight > innerWidth
+const tall = lite && innerWidth < 760 && innerHeight > innerWidth
 const place = (list) => (tall ? list.map((o) => ({ ...o, x: o.p[0], y: o.p[1] })) : list)
 const NOTES = place(notes), WORDS = place(notesWords)
 const W = tall ? 1000 : 2200, H = tall ? 2860 : 1400, STEP = 22 // plane size and ruler unit (px per unit)
