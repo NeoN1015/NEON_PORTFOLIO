@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 96" width="900" height="96">
+  <defs>
+    <linearGradient id="fl"><stop offset="0" stop-color="#0b0707"/><stop offset="1" stop-color="#0b0707" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="#0b0707"/><stop offset="1" stop-color="#0b0707" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="900" height="96" fill="#0b0707"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1000 0" dur="18s" repeatCount="indefinite"/>
+    <g id="run">
+      <text x="0" y="64" textLength="1000" lengthAdjust="spacing">
+        <tspan font-family="Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif" font-size="54" fill="#e1252f">WHERE ARE YOU GOING?</tspan>
+        <tspan font-family="'Instrument Serif',Georgia,serif" font-style="italic" font-size="40" fill="#f3ece8">engineer everything.</tspan>
+        <tspan font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#a89a96">/ NeoN1015 /</tspan>
+      </text>
+    </g>
+    <use xlink:href="#run" href="#run" x="1000"/>
+  </g>
+  <rect width="110" height="96" fill="url(#fl)"/>
+  <rect x="790" width="110" height="96" fill="url(#fr)"/>
+  <path d="M0 .5H900M0 95.5H900" stroke="#e1252f" stroke-opacity=".5"/>
+</svg>

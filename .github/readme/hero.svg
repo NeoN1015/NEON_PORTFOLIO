@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#f3ece8" stroke-opacity=".05"/>
+    </pattern>
+    <radialGradient id="core">
+      <stop offset="0" stop-color="#6e0b14"/>
+      <stop offset=".45" stop-color="#a8121c"/>
+      <stop offset=".72" stop-color="#e3262f"/>
+      <stop offset=".9" stop-color="#f04a45"/>
+      <stop offset="1" stop-color="#ff9b8c"/>
+    </radialGradient>
+    <filter id="wob" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="7" result="n">
+        <animate attributeName="baseFrequency" values=".02;.032;.02" dur="9s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="focus" x="-10%" y="-60%" width="120%" height="220%">
+      <feGaussianBlur stdDeviation="9">
+        <animate attributeName="stdDeviation" values="9;9;0;0;9" keyTimes="0;.05;.22;.9;1" dur="9s" repeatCount="indefinite"/>
+      </feGaussianBlur>
+    </filter>
+  </defs>
+
+  <rect width="900" height="340" fill="#0b0707"/>
+  <rect width="900" height="340" fill="url(#grid)"/>
+  <rect x="12" y="12" width="876" height="316" fill="none" stroke="#f3ece8" stroke-opacity=".14" stroke-dasharray="2 4"/>
+
+  <!-- scan line -->
+  <rect width="900" height="2" fill="#e1252f" opacity=".1">
+    <animate attributeName="y" values="0;340" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- plus marks -->
+  <g stroke="#f3ece8" stroke-opacity=".3">
+    <path d="M60 230v12M54 236h12M330 64v12M324 70h12M520 270v12M514 276h12"/>
+  </g>
+
+  <!-- HUD -->
+  <g font-family="ui-monospace,'JetBrains Mono',Consolas,monospace" font-size="11" fill="#a89a96" letter-spacing="1.2">
+    <text x="32" y="38">NeoN1015 — plate 01</text>
+    <text x="868" y="38" text-anchor="end">in focus <tspan fill="#f3ece8">0.30 m</tspan></text>
+    <text x="32" y="314">EMBEDDED · FULL STACK · MACHINE LEARNING · NETWORKS</text>
+  </g>
+
+  <!-- nucleus -->
+  <g transform="translate(700 165)">
+    <circle r="112" fill="#e1252f" filter="url(#soft)" opacity=".35">
+      <animate attributeName="opacity" values=".25;.5;.25" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1;1.04;1" dur="3.2s" repeatCount="indefinite"/>
+      <g filter="url(#wob)"><circle r="78" fill="url(#core)"/></g>
+      <circle cx="-26" cy="-28" r="20" fill="#ffd6ce" opacity=".35" filter="url(#soft)"/>
+    </g>
+    <g fill="none" stroke="#ff7466" stroke-opacity=".5">
+      <circle r="104" stroke-dasharray="2 7"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+    </g>
+    <g transform="rotate(-22) scale(1 .42)">
+      <circle r="134" fill="none" stroke="#ff7466" stroke-opacity=".3" stroke-dasharray="1 6" vector-effect="non-scaling-stroke"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+        <circle cx="134" r="3.5" fill="#ffd6ce"/>
+      </g>
+    </g>
+    <g transform="rotate(38) scale(1 .3)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+        <circle cx="150" r="3" fill="#e1252f"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- headline: blur to focus, then decode -->
+  <g filter="url(#focus)" font-family="Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif" font-size="78" letter-spacing="1">
+    <text x="40" y="160" fill="#f3ece8">ENGINEER
+      <animate attributeName="opacity" values="1;0;1" keyTimes="0;.24;.92" dur="9s" calcMode="discrete" repeatCount="indefinite"/>
+    </text>
+    <text x="40" y="160" fill="#e1252f" opacity="0">EN#I&lt;EER/
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;.24;.27" dur="9s" calcMode="discrete" repeatCount="indefinite"/>
+    </text>
+    <text x="40" y="160" fill="#e1252f" opacity="0">STA/ C&lt;&gt;IO#
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;.27;.30" dur="9s" calcMode="discrete" repeatCount="indefinite"/>
+    </text>
+    <text x="40" y="160" fill="#e1252f" opacity="0">STAY CU#IOUS
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;.30;.33" dur="9s" calcMode="discrete" repeatCount="indefinite"/>
+    </text>
+    <text x="40" y="160" fill="#e1252f" opacity="0">STAY CURIOUS,
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;.33;.92" dur="9s" calcMode="discrete" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- serif line and callouts -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.34;.42;.9;.95" dur="9s" repeatCount="indefinite"/>
+    <text x="110" y="222" font-family="'Instrument Serif',Georgia,'Times New Roman',serif" font-style="italic" font-size="44" fill="#f3ece8">engineer everything.</text>
+
+    <g fill="none" stroke="#f3ece8" stroke-opacity=".7">
+      <path d="M752 108L820 72"/>
+      <circle cx="752" cy="108" r="5" stroke="#e1252f"/>
+      <path d="M648 228L600 266"/>
+      <circle cx="648" cy="228" r="5" stroke="#e1252f"/>
+    </g>
+    <g font-size="13" fill="#f3ece8">
+      <text x="868" y="62" text-anchor="end"><tspan font-family="Georgia,serif" font-style="italic">Circuits,</tspan><tspan font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#a89a96"> tested on the bench.</tspan></text>
+      <text x="596" y="284" text-anchor="end" font-family="Georgia,serif" font-style="italic">Signals,</text>
+      <text x="596" y="300" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#a89a96">read off an ESP32.</text>
+    </g>
+  </g>
+</svg>
