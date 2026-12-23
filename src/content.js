@@ -50,6 +50,17 @@ export const projects = [
     ],
   },
   {
+    title: 'Sprint Slayer',
+    kind: 'Web + desktop + mobile · 2026',
+    line: 'A Scrum board where every sprint is a boss fight. Plan the tasks, finish them with proof, and each one hits the boss. One app for Windows, Android and the web, kept in sync through Supabase.',
+    tags: ['JavaScript', 'Supabase', 'WebView2', 'Android'],
+    glyph: 'boss',
+    links: [
+      { label: 'Play the demo', url: 'https://neon1015.github.io/SPRINT-SLAYER/' },
+      { label: 'Code', url: 'https://github.com/NeoN1015/SPRINT-SLAYER' },
+    ],
+  },
+  {
     title: 'SmartPOS',
     kind: 'Full stack · 2026',
     line: 'Role-based point of sale for small businesses: sales, change, receipts and live inventory, plus a decision-support dashboard with profit, top sellers and restock alerts. Stall Blotter is its pocket Android till.',
