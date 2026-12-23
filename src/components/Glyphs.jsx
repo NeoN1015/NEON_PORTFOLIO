@@ -5,6 +5,10 @@ export const GLYPHS = {
   till: [['rect', { x: 45, y: 40, w: 110, h: 80 }, 'r'], ['rect', { x: 60, y: 55, w: 80, h: 22 }, 'f'], ['path', { d: 'M35 160h130l-14-40H49z' }, 'r'], ['path', { d: 'M70 140h60' }, 'r']],
   // a horned dragon's head over its health bar (Sprint Slayer)
   boss: [['path', { d: 'M58 74L36 16l48 34zM142 74l22-58-48 34z' }, 'f'], ['path', { d: 'M58 74L36 16l48 34M142 74l22-58-48 34' }, 'r'], ['path', { d: 'M54 86a46 40 0 0 1 92 0v22a46 36 0 0 1-92 0z' }, 'r'], ['path', { d: 'M72 76l20 12M128 76l-20 12M80 116l10-8 10 8 10-8 10 8' }, 'r'], ['rect', { x: 30, y: 158, w: 140, h: 24 }, 'r'], ['rect', { x: 38, y: 166, w: 80, h: 8 }, 'f']],
+  // a monitor with a power bolt (PC Monitor)
+  watt: [['rect', { x: 28, y: 36, w: 144, h: 100 }, 'r'], ['path', { d: 'M100 136v28M66 166h68' }, 'r'], ['path', { d: 'M108 48L76 92h20l-6 32 34-46h-22z' }, 'f'], ['path', { d: 'M108 48L76 92h20l-6 32 34-46h-22z' }, 'r']],
+  // a microphone over a lyric line, part of it sung (Karaoke Maker)
+  mic: [['rect', { x: 76, y: 18, w: 48, h: 78 }, 'f'], ['rect', { x: 76, y: 18, w: 48, h: 78 }, 'r'], ['path', { d: 'M58 76v8a42 40 0 0 0 84 0v-8M100 124v24M76 148h48' }, 'r'], ['path', { d: 'M30 178h84' }, 'r'], ['path', { d: 'M130 178h40' }, 'd']],
   drop: [['rect', { x: 70, y: 30, w: 60, h: 26 }, 'r'], ['path', { d: 'M100 56v22' }, 'r'], ['path', { d: 'M100 92c-14 18-20 28-20 38a20 20 0 0 0 40 0c0-10-6-20-20-38z' }, 'f'], ['path', { d: 'M40 170c20-24 40-24 60-24' }, 'r'], ['path', { d: 'M150 120a30 30 0 0 1 0 40M162 108a48 48 0 0 1 0 64' }, 'd']],
   pin: [['path', { d: 'M100 30c-26 0-44 20-44 44 0 32 44 76 44 76s44-44 44-76c0-24-18-44-44-44z' }, 'r'], ['circle', { cx: 100, cy: 74, r: 16 }, 'f'], ['ellipse', { cx: 100, cy: 168, rx: 50, ry: 10 }, 'd']],
   sprout: [['path', { d: 'M30 160h140M100 160V96' }, 'r'], ['path', { d: 'M100 110c-30 0-44-18-46-44 28 0 46 14 46 44z' }, 'f'], ['path', { d: 'M100 96c4-30 22-44 48-44 0 28-18 44-48 44z' }, 'r'], ['path', { d: 'M60 178h12M94 178h12M128 178h12' }, 'r']],

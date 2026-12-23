@@ -61,6 +61,23 @@ export const projects = [
     ],
   },
   {
+    title: 'NeoN PC Monitor',
+    kind: 'Desktop app · 2026',
+    line: 'A Windows app that estimates how much power a PC draws and what it costs. Live watts on a 3D model of my desk, billing cycles, app tracking, and an LSTM autoencoder that flags unusual use.',
+    tags: ['Python', 'Tkinter', 'SQLite', 'LSTM'],
+    glyph: 'watt',
+    links: [{ label: 'Code', url: 'https://github.com/NeoN1015/PC-MONITORING' }],
+  },
+  // Its code is private: link only to the preview repo, never to source or a Setup file.
+  {
+    title: 'Karaoke Maker',
+    kind: 'Desktop app · in development',
+    line: 'Turns a song into karaoke on Windows. It takes out the singer, finds the lyrics and lights up each word as it is sung, with Tagalog songs in mind. A phone works as the remote.',
+    tags: ['Python', 'Demucs', 'Whisper', 'Tkinter'],
+    glyph: 'mic',
+    links: [{ label: 'See the preview', url: 'https://github.com/NeoN1015/Karaoke' }],
+  },
+  {
     title: 'SmartPOS',
     kind: 'Full stack · 2026',
     line: 'Role-based point of sale for small businesses: sales, change, receipts and live inventory, plus a decision-support dashboard with profit, top sellers and restock alerts. Stall Blotter is its pocket Android till.',
@@ -144,7 +161,7 @@ export const taste = [
   { n: '01', cat: 'Game', title: 'Valorant', meta: 'Riot Games · tactical shooter', glyph: 'crosshair' },
   { n: '02', cat: 'Game', title: 'Mobile Legends', meta: 'Moonton · MOBA', glyph: 'lanes' },
   { n: '03', cat: 'Game', title: 'Phantom Blade Zero', meta: 'S-Game · action', glyph: 'blade' },
-  { n: '04', cat: 'Film', title: 'Avengers', meta: 'Marvel Studios · anything Avengers', glyph: 'reel' },
+  { n: '04', cat: 'Film', title: 'Marvel', meta: 'Marvel Studios · anything Marvel', glyph: 'reel' },
 ]
 
 // The notes map. x/y are positions on the plane in px; joined by a line in this order.

@@ -23,7 +23,7 @@
 | `01` | **Decode** | `ENGINEER` scrambles itself into **STAY CURIOUS,** while callouts pin to the nucleus. |
 | `02` | **The motto** | *Curiosity is my whole method: take it apart, learn how it works, then build it better.* |
 | `03` | **Resolution** | Who I am, read like a spec sheet. |
-| `04` | **Works** | Seven numbered plates with a rolling counter. |
+| `04` | **Works** | Nine numbered plates with a rolling counter. |
 | `05` | **Practice** | Four skill fields and a 3D grid that reshuffles itself on every visit. |
 | `06` | **Taste** | The games and films I go back to, stacked like cards. |
 | `07` | **Notes** | A camera ride across a plane that asks *where are you going?* |
@@ -40,11 +40,13 @@ Two moods, one switch in the top right:
 |:-:|---|---|---|
 | `01` | **PsycheScan** | Thesis · 2025 – now | Early stress and anxiety detection from ESP32 vital-sign sensors and a CNN-LSTM model. |
 | `02` | **Sprint Slayer** | Web + desktop + mobile · 2026 | A Scrum board where every finished task hits the boss. |
-| `03` | **SmartPOS** | Full stack · 2026 | Point of sale and live inventory for small stores. Stall Blotter is its pocket Android till. |
-| `04` | **Contactless Sanitizer** | Embedded · 2026 | One IR sensor, one pump, zero touches. |
-| `05` | **ProtectTag** | Hardware + app · 2025 | An ESP32 that notices a fall and says where. |
-| `06` | **Smart Irrigation** | Pure electronics · 2025 | Analog sensors and logic ICs only. No microcontroller allowed. |
-| `07` | **School websites** | Web · 2024 | My first real sites, built for two schools. |
+| `03` | **NeoN PC Monitor** | Desktop app · 2026 | What my PC draws and what it costs, live on a 3D desk. |
+| `04` | **Karaoke Maker** | Desktop app · in development | Takes out the singer and lights up the lyrics word by word. |
+| `05` | **SmartPOS** | Full stack · 2026 | Point of sale and live inventory for small stores. Stall Blotter is its pocket Android till. |
+| `06` | **Contactless Sanitizer** | Embedded · 2026 | One IR sensor, one pump, zero touches. |
+| `07` | **ProtectTag** | Hardware + app · 2025 | An ESP32 that notices a fall and says where. |
+| `08` | **Smart Irrigation** | Pure electronics · 2025 | Analog sensors and logic ICs only. No microcontroller allowed. |
+| `09` | **School websites** | Web · 2024 | My first real sites, built for two schools. |
 
 <img src=".github/readme/divider.svg" width="100%" alt="">
 
