@@ -134,17 +134,17 @@ export const practice = {
     {
       title: 'Full-stack web',
       line: 'Point of sale systems, dashboards and school sites, from the database to the button.',
-      tools: ['React', 'JavaScript', 'PHP', 'Node.js', 'Tailwind', 'SQLite', 'MySQL', 'Firebase'],
+      tools: ['React', 'JavaScript', 'PHP', 'Node.js', 'Tailwind', 'SQLite', 'MySQL', 'Firebase', 'Supabase'],
     },
     {
       title: 'Machine learning & data',
-      line: 'CNN-LSTM models over physiological signals for my thesis, plus the tools that collect and chart the data.',
-      tools: ['Python', 'CNN-LSTM', 'MATLAB', 'Recharts', 'Leaflet.js'],
+      line: 'CNN-LSTM models over physiological signals for my thesis, an autoencoder that watches my PC, and speech models that time karaoke lyrics.',
+      tools: ['Python', 'TensorFlow', 'CNN-LSTM', 'Whisper', 'Demucs', 'MATLAB', 'Recharts', 'Leaflet.js'],
     },
     {
       title: 'Systems & networks',
-      line: 'Docker environments and platform integration from my internship, plus networking and security groundwork.',
-      tools: ['Docker', 'Git', 'Cisco PT', 'OSI & routing', 'Security', 'Java', 'Figma'],
+      line: 'Windows and Android apps, Docker environments from my internship, plus networking and security groundwork.',
+      tools: ['Docker', 'Git', 'Cisco PT', 'OSI & routing', 'Security', 'Java', 'C#', 'Tkinter', 'Figma'],
     },
   ],
 }
